@@ -67,14 +67,22 @@ These are in the repository and must stay beside `travelagent.py`: `worldmap.jso
 
 An environment variable wins over Setup (Setup says so on that row). The main ones: `TA_PORT`, `TA_LLM`, `TA_MODEL`, `TA_KIWIX`, `TA_TRIPS`, `TA_MAPS`, `TA_CITYMAPS`, `TA_REGIONMAPS`, `TA_SETTINGS`, `TA_DATA`, `TA_VOYAGE` and `TA_WIKI` (the book names inside Kiwix).
 
+## Online links
+
+TravelAgent is a local app: it runs on your computer and is not a web app you install from a website. Everything above works without internet once downloaded. The only things that need internet are plain links that open in a new browser tab: Rome2Rio and Google Maps (for exact routes and places) and the two companion apps below. TravelAgent itself sends nothing to them.
+
+## Online links
+
+TravelAgent is a local app: it runs on your computer and is not a web app you install from a website. Everything above works without internet once downloaded. The only things that need internet are plain links that open in a new browser tab: Rome2Rio and Google Maps (for exact routes and places) and the two companion apps below. TravelAgent itself sends nothing to them.
+
 ## Before you go: TravelPrep and VisaBrowser
 
-The map screen has a "Before you go" panel with, for each country on your trip, two links:
+Two companion web apps cover what a planner cannot check offline:
 
 - [TravelPrep](https://kchorst.github.io/Travel-Prep/): country profiles and travel-preparation guidance for 196 destinations.
 - [VisaBrowser](https://kchorst.github.io/VisaBrowser/): tourist entry requirements for one traveller or a group with different passports.
 
-Both are my companion projects. Each link opens in a new browser tab and needs internet. Only the two-letter country code is in the link; TravelAgent sends no trip details. Everything else in TravelAgent works without internet once it is set up. Check current entry rules with official sources before you travel.
+These two apps are separate from TravelAgent and are not built into it. The map screen has a "Before you go" panel with, for each country on your trip, a link to each, which opens the hosted page in a new browser tab. Only the two-letter country code is in the link; TravelAgent sends no trip details. Check current entry rules with official sources before you travel.
 
 ## More
 
