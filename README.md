@@ -67,9 +67,14 @@ These are in the repository and must stay beside `travelagent.py`: `worldmap.jso
 
 An environment variable wins over Setup (Setup says so on that row). The main ones: `TA_PORT`, `TA_LLM`, `TA_MODEL`, `TA_KIWIX`, `TA_TRIPS`, `TA_MAPS`, `TA_CITYMAPS`, `TA_REGIONMAPS`, `TA_SETTINGS`, `TA_DATA`, `TA_VOYAGE` and `TA_WIKI` (the book names inside Kiwix).
 
-## Online links
+## Before you go: TravelPrep and VisaBrowser
 
-Everything above works without internet once downloaded. The map screen also has plain links (Rome2Rio, TravelPrep, VisaBrowser, Google Maps) that open in a new browser tab and need internet. TravelAgent itself sends nothing to them.
+The map screen has a "Before you go" panel with, for each country on your trip, two links:
+
+- [TravelPrep](https://kchorst.github.io/Travel-Prep/): country profiles and travel-preparation guidance for 196 destinations.
+- [VisaBrowser](https://kchorst.github.io/VisaBrowser/): tourist entry requirements for one traveller or a group with different passports.
+
+Both are companion projects by the same author. Each link opens in a new browser tab and needs internet. Only the two-letter country code is in the link; TravelAgent sends no trip details. Everything else in TravelAgent works without internet once it is set up. Check current entry rules with official sources before you travel.
 
 ## More
 
