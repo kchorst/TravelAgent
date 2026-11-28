@@ -1,0 +1,143 @@
+TravelAgent v0.62: user guide and change log (the front page is README.md)
+
+GETTING RELIABLE RESULTS
+The model is small and invents things; Wikivoyage and Wikipedia are real. To keep ideas close to what is really there:
+ 1. Start from a Wikivoyage card: Read shows the real itinerary, and where the card has Plan this the route comes from the page's own stages. A card with only Read means Wikivoyage already has the full itinerary. Use "Skip ideas and plan using these words" only for a route you already know.
+ 2. Type real names: places, trails, islands, regions. Moods and wishes ("a quiet spiritual journey") match little.
+ 3. Fill in the Plan box: Start, End, Length, Must-see, Countries and Do not include steer the route more than any wording.
+ 4. Keep a request to one place or region.
+ 5. Treat the model's output as a draft: read Things to check, the "No pin" notes and the stops marked as not found in the wiki, and remove what the wiki cannot confirm.
+ 6. Browse before asking: By region and the topics index show what Wikivoyage really has.
+ 7. Use Change this idea to steer an idea, not to start again.
+
+NEW IN v0.62
+TravelAgent port: a new last Setup row, "TravelAgent port (takes effect at the next start)", 8765 to start (a whole number from 1024 to 65535; it must differ from the model server and Kiwix ports). Test says whether the port is free. Save keeps it in settings.json ("port"); the new port is used the next time TravelAgent starts, and Save shows the new address to open. The TA_PORT variable still wins over the row (Setup says so on the row). If the port is in use at start, the message box now names both ways to change it (TA_PORT, or "port" in settings.json).
+Files: replace index.html and travelagent.py together; the data files are unchanged.
+
+NEW IN v0.61
+Decided with the owner on 2026-11-28 (two screenshots of the smallest-nations trip and the Washington, USA case).
+A state is never a country, written either way: a country field such as "Washington, USA" or "Alberta, Canada" is read as the country after the last comma (USA, Canada) for every state and province, and the state stays with the stop: Seattle with the country Washington, USA is looked up as Seattle, Washington and opens the Washington state map. The "no map of ..." question appears only when no map was found, and a state or province name never gets an "is a country" button.
+Two places: every country map needs at least two calibration places, whatever its size. The guided calibration asks for two (the pair furthest apart both ways) and saves at two; a third, off to the side, makes the pins more exact (Calibrate again). Two places give approximate pins.
+Wording: "Map of Grenada" (it read "Map map of Grenada"). A map named for the country itself (a stop called Grenada in Grenada) is under "Country maps:" as Illustrated, not under "City, state and province maps:".
+Airports: a * after a stop (stop list, itinerary table and print, with the line "* international airport nearby") when an international airport lies within the Airport distance, 50 km to start; change it in Settings (1 to 500). Hover the * for the airport's name. The airports are airports.json beside travelagent.py: 1,434 airports with scheduled service that are large or have International in their name (OurAirports, public domain; the file is optional and without it nothing is marked). A small airport with international service but no International in its name is not in the list.
+Longitude: under the Outline Map, when the stops cover more than half the world, one line says how many degrees of longitude they cover and whether the trip closes the loop (no empty gap of more than 20 degrees: closes; up to 60: nearly closes; more: does not close).
+New file in the code zip: airports.json. Replace index.html and travelagent.py together and put airports.json beside them; worldmap_regions.json is unchanged.
+
+NEW IN v0.60
+Picture maps (Factbook, illustrated, state, province, Wikivoyage; not the Outline Map): zoom goes to 8x (quarter steps to 4x, half steps after), there is a Fit to screen button, and the map can be moved: drag it with the mouse, press the four arrow buttons next to Zoom (they move the view by a third), or click the map and use the arrow keys. A finger already scrolled it. A drag is never taken as a click on the map, so it cannot place a pin or calibrate; a click still does. The pins get smaller as the map is zoomed in, so they do not cover what they mark. Zooming past the picture's own size only makes its pixels bigger. The printed maps are unchanged.
+Files: replace index.html and travelagent.py together; worldmap_regions.json is unchanged.
+
+NEW IN v0.59
+Decided with the owner on 2026-11-27 (the South Dakota screenshot, a trip round the world through all the Portuguese-speaking countries).
+Buttons: "Standard map (the region)" is now "Outline Map" and "Country maps (Factbook, illustrated, Wikivoyage)" is now "Maps". The Outline Map is still the first view: it has a map for everywhere and shows every pin.
+Maps tabs: a tab for each country of the trip (also when there is only one), with its number of stops, for example "Brazil (6)". A tab says "not calibrated" when none of the maps it can show (Factbook, Wikivoyage, illustrated, state or province) has a calibration yet.
+A state or province is never a country: "South Dakota" written as the country is the United States (USA), so there is one USA tab and no "no map of South Dakota" box. A name that is also a country (Georgia, Mexico) is left alone.
+State and province maps: the state map opens first when every stop that has a pin lies in that state or province. A stop with no pin no longer stops it, and the map need not be calibrated.
+Chip names: "South Dakota (state map)" and "South Dakota (illustrated)" (Canada: province map); the row is "City, state and province maps:". An illustrated map named for a state or province the stops lie in (south-dakota.png) is offered as a chip, never as the default.
+Printing: a trip of more than four countries prints the Outline Map only by default; the country, state and city maps are listed unticked.
+No long-leg and no kilometres-a-night warnings in Things to check (flights are out of scope). The leg lengths still show in the stop list.
+Files: replace index.html and travelagent.py together; worldmap_regions.json is unchanged.
+
+NEW IN v0.58
+From the owner's first v0.57 trip (an Oregon tour, 33 stops).
+Change this pin: a place chosen from the list ("Several places share this name" / "Change this pin") is now a pinned choice. It is saved in the trip file, kept when the stops are checked again, and never moved by the far-pin check. The pin line names the page (your choice, saved with this trip) and the list stays available.
+Repeated stops: a stop listed again anywhere in the route (not only next to itself) is merged into the first time it is listed; the first one's nights are kept (the later ones' if the first has none). The end stop that closes a loop stays. Things to check names the stops that were merged.
+Illustrated maps found only by name: a map is near when the stop's pin lies inside its calibration, or a place of that name is known near the pin (city list within 150 km, or a state, province or country outline that holds the pin). When the name is known only elsewhere (Florence in Italy for Florence, Oregon; Ontario in Canada for Ontario, Oregon) the map is far: it is not the default, not ticked in the print choice, and its chip says where it is ("Florence (Italy)"). Names the lists do not know, and stops with no pin, behave as before.
+One country group: USA, United States, United States of America and a blank start or end are one group, so each country's map prints once with all its pins. The spelling the stops use most is kept.
+Things to check: when at least three quarters of a country's located stops (and at least four) lie in one state or province, the stops elsewhere are named ("Ilwaco and Seaview are in Washington; the other 31 stops are in Oregon."). Nothing is removed.
+Leave without a pin: a stop the wiki cannot place can be left without one (one stop, or Leave all). It stays in the trip but leaves Help me place these and Needs a location, so the stops that have pins are no longer pushed down the screen. Place it in the stop list undoes it. The choice is saved in the trip file as [no pin]; changing the stop's name asks again.
+New files in the code zip: none (worldmap_regions.json is unchanged). Replace index.html and travelagent.py together.
+
+NEW IN v0.57
+State and province maps: a new Setup row, "State and province maps folder (optional)". Put one map for each state or province in it, named with the country code, two hyphens and the full name in lower case: us--washington.jpg, us--new-york.jpg, us--washington-dc.jpg, ca--british-columbia.jpg, ca--newfoundland.jpg (jpg, png or webp; a jpg wins when both exist; no subfolders). Each is used like a country map for the stops in that state or province: it is offered on Screen 3 (with the illustrated maps), it opens first when every located stop is in that one state or province, it is calibrated once like any map ("Calibrate the map if possible"), and it can be printed. The illustrated-maps folder now ignores any file with two hyphens in its name.
+Which state: write the stop as Seattle, WA or Calgary, AB (a two-letter code, or the full name), or leave it to the pin: the state or province the pin lies in is used. A written code is spelled out for the lookup (Seattle, Washington is the name the wikis use) and the pin is checked against that state's outline: a pin outside it is replaced by the page of that name in that state when there is one, or the stop says "This pin is not in Washington." and keeps it. Codes work for the United States (50 states and DC) and Canada (13 provinces and territories).
+Hardening, from the review of an outside audit (see the spec, section 96): a request that a browser marks as coming from another site is refused (Sec-Fetch-Site); only .md files can be deleted from or restored to the trips folder; saving a trip creates the file exclusively, so two saves at once cannot overwrite each other.
+New file in the code zip: none (worldmap_regions.json is unchanged from v0.56).
+
+NEW IN v0.56
+From the owner's review of v0.55 (design session of 2026-11-23) and a Washington State tour whose Long Beach pin was in California.
+A pin far from the rest of the trip: when a stop's pin is much farther from the other stops than the legs of the trip (over 300 km and over three times the middle leg; at least four located stops), the app tries the same name with the state or province of the nearby stops (Long Beach, Washington), then a nearer city of that name in the built-in list. If one puts the pin much nearer it is used and the pin line says so ("The first match (Long Beach, California) was about 1529 km from the rest of the trip."). If none does, the pin stays and the stop says how far it is and how to change it. A pin you placed or saved is never touched.
+Change this pin: every pin from Wikipedia or Wikivoyage now has a Change this pin button. Type the place with its state or province (Long Beach, Washington) or coordinates, then Set.
+States and provinces: the standard map draws state and province lines and names for the United States, Canada, Australia, Mexico, Brazil, India and China, from the new worldmap_regions.json (Natural Earth, public domain; about 0.5 MB; optional: without it nothing changes). Other countries are drawn as before.
+Calibrate the map if possible: the button and its text now ask for three clearly labelled places spread out in a triangle, not in a line. With only two places Save calibration works: the map is taken as north-up and the pins are approximate (the screen and the print say so). Fewer than two: no pins.
+Maps always print: a map with no pins, or with no stop on it, is printed (v0.54 left such an illustrated map out). The lines "Not on this map: ..." and "Left out: ..." are gone; a stop that is not on a map is simply not shown on it, and it keeps its number and its place in the route in the stop list.
+
+NEW IN v0.55
+Found by a second test trip (Island Hoppers' Delight, the Philippines, 7 stops): Coron had a Wikivoyage page but no pin, because the helper took coordinates from Wikipedia only, and neither of the owner's maps shows Coron, so it could not be clicked either.
+Pins from Wikivoyage: the helper now reads the coordinate in a Wikivoyage page's header (the geo.position line; a town, or the centre of an island or region; rounded, so the pin is general). The page uses it only when Wikipedia has no coordinate for the stop: the order is a pin you placed or saved, Wikipedia, the stop's own Wikivoyage page, the built-in city list, an area page. The country check still applies. The stop table says "Pin: Wikivoyage page Coron (general)". The helper returns it as glat and glon; Wikipedia coordinates are unchanged.
+Stops with no pin: they are described by the route around them instead of "no location" and "distance unknown": "Nowhere Hut, Philippines · 1 night · between Coron and Siargao" (or "after X", "before X", "near X" when both neighbours are the same place). The repeated "distance unknown (... has no location yet)" lines are gone; the printed list ends with "No pin on the maps (the wiki has no location for them): 3. Refuge du Truc (between ...); ...". The panel says "no pin yet". Legs between stops that have pins are unchanged.
+Version v0.55. No model prompt wording changed.
+
+NEW IN v0.54
+Found by a test trip (Tour du Mont Blanc, 15 stops, 7 with a location): the stops of a walk lie within 15 km of each other, so they cannot calibrate a map of a whole country, and the illustrated country maps were printed with every stop marked "not on this map".
+Find it on a map: when the trip's own located stops are less than 100 km apart, the guided calibration no longer asks for them. It asks for cities you can read on the map ("Click a city you can read on the map, then type its name. Use cities spread around your trip."), typed by name as before; known, mapped cities near and around the trip give the best fit (a capital is not needed).
+Print: an illustrated map that is calibrated and has none of the trip's stops on it is left out, and the sheet says "Left out: the <map> illustrated map (none of the stops is on it)."; the country map follows as before. (Changed in v0.56: such a map is now printed.)
+Stops with no location: a hut, pass or other spot with no Wikipedia page is placed by typing the nearest town or village (the pin is general); a line on Help me place these and Needs a location says so.
+Help: the first item of Idea, Itinerary and Map is a bold Tip (real place names; fill in the Plan box: Start, End, Length, Must-see, Countries to include and Do not include; pins are general and a map is calibrated on cities you can read, spread around the trip).
+Version v0.54. No model prompt wording changed.
+
+NEW IN v0.53
+Find it on a map: a stop with no location has a Find it on a map button. It opens your labelled country map (a calibrated one first; else the Factbook, Wikivoyage or illustrated map of the stop's country) and asks you to click the stop. The click is turned back into a latitude and longitude by that map's calibration and becomes the stop's pin (general, not exact): the stop leaves Help me place these, its legs get distances, and the pin shows on every map, on the print, and in your saved places for later trips. A map that is not calibrated first asks you to click three places you know (stops of the trip that already have a location, spread apart; Skip drops one); it is then calibrated and saved, and the same screen goes on to the stop. With fewer than three located stops you click a city, temple or station you can read on the map and type its name. Not on this map: try another map tab, the standard map, or Leave it off the map (the trip still works). A pin placed on a country map shows on illustrated maps and the other way round, because every map draws the stop's one latitude and longitude through its own calibration.
+Wikivoyage cards: when the cards appear, each itinerary page shown (at most three) is read once by the helper. A page whose stops can be read keeps Read and Plan this; any other page, or one that cannot be read, shows only Read (with "The Wikivoyage page is the full itinerary: press Read." for a page that lists its own itinerary). The model is not asked to make a route from such a page; Skip ideas still gives a model route.
+Before you go: the VisaBrowser link always opens at the country (#destination/XX); the box is gone.
+Version v0.53. No model prompt wording changed.
+
+NEW IN v0.52
+Idea screen: the buttons are Search ideas (two model alternatives, some good and some not, plus a Wikivoyage card of real pages that fit well), More ideas, Find this idea (the Wikivoyage trip that matches your words, or the closest real pages marked "closest match", plus the same two alternatives; when nothing is close it says so), and Surprise me. A small link under them, "Skip ideas and plan using these words", plans your words straight away (it was the button Plan exactly this). The words box suggests real names.
+The Wikivoyage card is headed "From Wikivoyage (real pages)", opens by itself when it has pages (always for Find this idea) and stays closed when it has none, with Browse and By region still visible; Show and Hide win until your next search. The model's ideas sit under "Model drafts (a small local model: check these)".
+Route screen: a source line (From Wikivoyage: <page> / Model draft from your words / Model draft from one of its ideas) and "N of M stops confirmed by the wiki"; stops the wiki could not find get a marked edge so they are easy to check or remove.
+Search: word forms match both ways (walking finds walk, railways finds rail), for words of five letters or more.
+Version v0.52. No model prompt wording changed.
+
+NEW IN v0.51
+Model prompt wording (approved 2026-11-19, as one principle for every prompt that makes places): stay inside the place the traveler or the idea names.
+  - Find ideas already had it ("Stay inside the region or place the traveler named; never add places outside it.").
+  - Route prompt (Plan this trip, Plan exactly this, Plan this): new sentence "Stay inside the region or place the trip idea names, plus anything you must include; never add stops outside it." Before, a trip for "88 temple pilgrimage on Shikoku Island, Japan" could leave Shikoku and end in Hong Kong.
+  - Change this idea: new sentence "Stay inside the region or place the idea names, or the one the traveler names; never add places outside it."
+  - More (tell me more about an idea) is unchanged: it describes, it does not make places.
+Version v0.51. These two sentences are the only prompt wording changed.
+
+NEW IN v0.50
+A stop's pin must lie in the country written for it (a defect fixed, not just flagged). When a stop is located and its pin is outside that country's outline (more than 100 km), the app tries Wikipedia's page "Place, Country", then the built-in city list limited to that country; if neither lies in the country, no pin is set: the stop is marked "No pin" and listed under Help me place these, and Things to check names it. Pins you place or save yourself are never changed. This needs worldmap.json (as the map does); for a country the outlines do not hold (Hong Kong, Tibet) nothing is checked.
+Before you go: the map screen has a panel with, for each country of the trip, a TravelPrep and a VisaBrowser link (online; new tab; only the two-letter country code is in the link: TravelPrep #country=XX, VisaBrowser #destination/XX), plus both home pages. A country the app has no code for gets no link. (v0.50; from v0.53 the VisaBrowser link always opens at the country) VisaBrowser opened at its home page unless the box on the panel was ticked (it should be ticked only once VisaBrowser accepts a destination before a passport is entered; APPS.visaDeep in index.html sets the default). These links were not tested against the live apps.
+Version v0.50. No model prompt wording changed.
+
+START
+Double-click TravelAgent.pyw. No console window appears; your browser opens TravelAgent. If it is already running, double-clicking only opens the page again.
+The first time, Setup opens by itself: check each row, press Test, then Save.
+
+IF YOU STARTED WITH YOUR OLD TravelAgent.bat BEFORE
+Start it once with the old file. Setup then shows the folders that file set (maps, city maps, trips, model and Kiwix addresses). Press Save and they are kept in settings.json.
+After that you can use TravelAgent.pyw and delete the old .bat files. While an old .bat still sets a TA_ variable, that variable wins over Setup (Setup says so on that row).
+
+WHAT SETUP DOES
+- Model server start command and Kiwix program: TravelAgent starts them only when nothing is already answering, and stops only those it started when you quit.
+- Folders: .zim files, country maps, illustrated maps (optional), saved trips. Every row has a Test button.
+- Find for me: looks only inside the folders you type, for llama-server, kiwix-serve, .zim and .gguf files.
+- Map calibrations, hidden maps and the places you set by hand live in the data folder (backups of the last five versions). Export and Import are in Setup.
+- Developer box: shows a console window with errors the next time TravelAgent starts.
+
+IF IT WILL NOT START
+A message box says why (for example, another program is using port 8765) and the same text is in data\helper.log.
+On Windows the model server and Kiwix that TravelAgent starts also close if TravelAgent is killed, unless the leave-running box in Setup is ticked.
+
+QUIT
+Press Quit in the top bar. Closing the browser tab quits it by itself after about two minutes. A tab that is only asleep or in the background does not quit it: TravelAgent waits 30 minutes for any sign of the page.
+If Save says the helper has stopped, start it again with TravelAgent.pyw and press Save; the trip is still on screen.
+
+UPDATING
+Replace index.html and travelagent.py together, and put the new cities.json (and worldmap_regions.json) beside them (the version under the title is v0.58 when index.html and travelagent.py match). Never replace settings.json, data or trips.
+
+MAPS
+Screen 3 opens on the standard map: Natural Earth outlines and capitals (public domain, from worldmap.json; worldmap_detail.json adds finer outlines for small trips), with the neighbouring countries around your trip. It needs no calibration. A button hides the neighbours' names. Each pin carries its stop's name. On the country maps, Hide this map removes a map you do not want from every trip (Show again brings it back); hidden maps are kept in the data folder with your calibrations. Help has a Print this guide button.
+
+LOCATIONS
+A stop's location comes from its Wikipedia page. When the page has none, TravelAgent uses a place you set by hand on an earlier trip, then cities.json (about 7,000 cities from Natural Earth, public domain; small towns and spelling variants may be missing). A stop with no location can be placed by clicking on the standard map, by typing a city, or by pasting coordinates; Place on the map is on Screen 2 (Help me place these) and Screen 3. cities.json is optional: without it only Wikipedia and your own places are used. Choose Country maps to use the Factbook, illustrated or Wikivoyage maps instead.
+
+LICENCE AND CREDITS
+TravelAgent's own code: PolyForm Noncommercial License 1.0.0 (https://polyformproject.org/licenses/noncommercial/1.0.0); keep the Required Notice line of the LICENSE file with any copy.
+Shipped: worldmap.json, worldmap_detail.json, worldmap_regions.json and cities.json, from Natural Earth (naturalearthdata.com), public domain; airports.json, from OurAirports (ourairports.com), public domain.
+Not shipped; you point TravelAgent at your own copies: the country maps folder (it may hold CIA World Factbook maps, which the CIA states are public domain; cite The World Factbook, Central Intelligence Agency, in the folder's credit line); the illustrated maps folder (optional; use only maps you have the right to use, none are included); Wikipedia and Wikivoyage, read from your own Kiwix .zim files (CC BY-SA: check before sharing saved trips with notes copied from Wikivoyage). Kiwix, llama.cpp and your model have their own licences.
+
+FILES
+index.html, travelagent.py, cities.json, worldmap.json, worldmap_detail.json, worldmap_regions.json, airports.json, TravelAgent.pyw, README.txt, and the tests folder (see tests\README.txt; not needed to run TravelAgent). Created on first use: settings.json, data/ (calibrations, backups, logs), trips/.

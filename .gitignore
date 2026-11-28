@@ -1,0 +1,13 @@
+# your own settings, trips and maps stay on your computer
+settings.json
+data/
+trips/
+maps/
+citymaps/
+regionmaps/
+*.log
+# big files from other projects
+*.zim
+*.gguf
+__pycache__/
+*.pyc
