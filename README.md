@@ -26,8 +26,8 @@ If another program already uses a port, a message box says so and the same text 
 ## What you need to download
 
 1. **Python 3.12.** Standard library only: there is nothing to `pip install`.
-2. **A browser.** Edge is what the author uses.
-3. **llama.cpp.** Get `llama-server` from the llama.cpp releases page. Any model it can load will start; the author uses Gemma 3 4B as a GGUF file. Other servers that answer `/v1/models` (LM Studio, Ollama) are untested.
+2. **A browser.** I used Microsoft Edge.
+3. **llama.cpp.** Get `llama-server` from the llama.cpp releases page. Any model it can load will start; I used Gemma 3 4B as a GGUF file. Other servers that answer `/v1/models` (LM Studio, Ollama) are untested.
 4. **Kiwix.** Get `kiwix-serve` from [Kiwix tools](https://www.kiwix.org/en/applications/), then two `.zim` files from the [Kiwix library](https://library.kiwix.org): **English Wikipedia** (the "nopic" file is smaller) and **English Wikivoyage** (the "maxi" file). Put both in one folder.
 5. **Maps (all optional).** See the next section.
 
@@ -74,7 +74,7 @@ The map screen has a "Before you go" panel with, for each country on your trip, 
 - [TravelPrep](https://kchorst.github.io/Travel-Prep/): country profiles and travel-preparation guidance for 196 destinations.
 - [VisaBrowser](https://kchorst.github.io/VisaBrowser/): tourist entry requirements for one traveller or a group with different passports.
 
-Both are companion projects by the same author. Each link opens in a new browser tab and needs internet. Only the two-letter country code is in the link; TravelAgent sends no trip details. Everything else in TravelAgent works without internet once it is set up. Check current entry rules with official sources before you travel.
+Both are my companion projects. Each link opens in a new browser tab and needs internet. Only the two-letter country code is in the link; TravelAgent sends no trip details. Everything else in TravelAgent works without internet once it is set up. Check current entry rules with official sources before you travel.
 
 ## More
 
