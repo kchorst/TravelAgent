@@ -1,8 +1,8 @@
 # TravelAgent
 
-An offline travel planner. You describe a place, trail or region; a small language model running on your own computer suggests ideas and a route, checks each stop against Wikivoyage and Wikipedia, and shows the stops on maps you can print. Nothing is sent to an online service.
+An offline travel planner. Describe a place, trail or region; a small language model running on your own computer suggests ideas and a route, checks each stop against Wikivoyage and Wikipedia, and shows the stops on maps you can print. Nothing is sent to an online service. User Guide and tips are included in HELP.
 
-**Status: v0.62.** Checked by an automated test pack; the author has run real trips on it up to v0.57. Windows 11 is the only system it has been used on; macOS and Linux are untested. Please report problems as GitHub issues.
+**Status: v0.62.** Checked by an automated test pack; I have run real trips on it up to v0.57. Windows 11 is the only system it has been used on; macOS and Linux are untested. Please report problems as GitHub issues.
 
 **Licence:** [PolyForm Noncommercial 1.0.0](LICENSE). Free for noncommercial use. This is source-available, not open source. Credits and data terms are in [NOTICE.md](NOTICE.md).
 
