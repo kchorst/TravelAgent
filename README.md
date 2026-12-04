@@ -1,4 +1,9 @@
 # TravelAgent
+Problem: Route planning, visa checks, and trip prep fail or stall when connectivity drops in transit or remote areas.
+
+Architecture: Offline-first tools combining local LLM + offline wiki/map lookups (TravelAgent), passport-specific entry rules (VisaBrowser), and sourced destination itineraries (Travel-Prep).
+
+Metric: 100% core lookup and planning capability with zero live network dependency.
 
 An offline travel planner. Describe a place, trail or region; a small language model running on your own computer suggests ideas and a route, checks each stop against Wikivoyage and Wikipedia, and shows the stops on maps you can print. Nothing is sent to an online service. User Guide and tips are included in HELP.
 
