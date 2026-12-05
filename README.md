@@ -1,9 +1,7 @@
 # TravelAgent
-Problem: Route planning, visa checks, and trip prep fail or stall when connectivity drops in transit or remote areas.
-
-Architecture: Offline-first tools combining local LLM + offline wiki/map lookups (TravelAgent), passport-specific entry rules (VisaBrowser), and sourced destination itineraries (Travel-Prep).
-
-Metric: 100% core lookup and planning capability with zero live network dependency.
+- **Problem:** Trip planning and reference lookups can be difficult when connectivity is unreliable.
+- **Architecture:** A local Python service combines a local model, Kiwix archives, and bundled map data; setup and downloaded resources are required.
+- **Verified scope:** The [local service](travelagent.py) supports 2 offline reference sources, Wikipedia and Wikivoyage; coverage depends on the archives installed.
 
 An offline travel planner. Describe a place, trail or region; a small language model running on your own computer suggests ideas and a route, checks each stop against Wikivoyage and Wikipedia, and shows the stops on maps you can print. Nothing is sent to an online service. User Guide and tips are included in HELP.
 
