@@ -74,10 +74,6 @@ An environment variable wins over Setup (Setup says so on that row). The main on
 
 TravelAgent is a local app: it runs on your computer and is not a web app you install from a website. Everything above works without internet once downloaded. The only things that need internet are plain links that open in a new browser tab: Rome2Rio and Google Maps (for exact routes and places) and the two companion apps below. TravelAgent itself sends nothing to them.
 
-## Online links
-
-TravelAgent is a local app: it runs on your computer and is not a web app you install from a website. Everything above works without internet once downloaded. The only things that need internet are plain links that open in a new browser tab: Rome2Rio and Google Maps (for exact routes and places) and the two companion apps below. TravelAgent itself sends nothing to them.
-
 ## Before you go: TravelPrep and VisaBrowser
 
 Two companion web apps cover what a planner cannot check offline:
